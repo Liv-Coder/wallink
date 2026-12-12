@@ -24,3 +24,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Community issue reporting and feature request templates.
 - Core concept validation documentation and product feature matrix.
 - Android Live Wallpaper Service prototype engine support.
+

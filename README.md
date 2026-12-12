@@ -66,10 +66,12 @@ Wallink is currently in active pre-release. You can grab the latest Android APK 
 [Device B: Partner 2] ◄─── (Live Wallpaper Redraw) ─────────┘
 ```
 
-1. **Pair Up:** Generate an invite code or scan your partner's QR code.
-2. **Choose Mode:** Select whether you want your own background with shared notes or a shared collaborative canvas.
-3. **Set Wallpaper:** Grant Live Wallpaper permission once.
-4. **Stay Connected:** Send notes, doodles, and reactions anytime.
+1. **Sign in** and pick interests so Wallink can recommend wallpapers.
+2. **Pair** with a 6-character code (optional at first — you can skip and pair later from Partner / Settings).
+3. **Choose a mode:** Personal wallpaper (your background + shared notes) or Shared canvas (one joint background).
+4. **Set Live Wallpaper** once, then leave sticky notes and doodles anytime.
+
+Private app source lives in a separate repository; this repo holds public docs, CI, and release artifacts.
 
 ---
 
@@ -100,3 +102,4 @@ Found a bug or have a suggestion to make Wallink better?
 Crafted with care by [Celora](https://github.com/Liv-Coder).
 
 </div>
+
