@@ -1,9 +1,9 @@
 name: Public Release & Changelog
 
+# Releases (with the APK) are published automatically by the Release
+# workflow in the private Liv-Coder/wallink-app repo whenever the app version
+# is bumped. This is only a manual fallback for a notes-only release.
 on:
-  push:
-    tags:
-      - 'v*.*.*'
   workflow_dispatch:
     inputs:
       version:
@@ -41,11 +41,23 @@ jobs:
       - name: Extract Release Notes from CHANGELOG
         id: changelog_notes
         run: |
+          VERSION="${{ steps.tag_info.outputs.tag }}"
+          CLEAN_VER="${VERSION#v}"
           echo "NOTES<<EOF" >> $GITHUB_ENV
           if [ -f CHANGELOG.md ]; then
-            head -n 40 CHANGELOG.md >> $GITHUB_ENV
+            awk -v ver="$CLEAN_VER" '
+              $0 ~ "^## \\[" ver "\\]" { found=1; print; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md > release_notes.tmp
+            if [ -s release_notes.tmp ]; then
+              cat release_notes.tmp >> $GITHUB_ENV
+            else
+              echo "Release $VERSION" >> $GITHUB_ENV
+            fi
+            rm -f release_notes.tmp
           else
-            echo "Release ${{ steps.tag_info.outputs.tag }}" >> $GITHUB_ENV
+            echo "Release $VERSION" >> $GITHUB_ENV
           fi
           echo "EOF" >> $GITHUB_ENV
 
