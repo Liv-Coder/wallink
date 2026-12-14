@@ -9,35 +9,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
-- iOS Home Screen & Lock Screen widget companion.
-- Encrypted pair backup.
-
 ---
 
 ## [1.0.0] - 2026-12-14
 
-### Added
-- Two-person pairing via 6-character invite code, QR code, and App Links (`https://wallink.pages.dev/pair`).
-- Personal wall & shared **Our wall** mode (sync each other's wallpaper or keep one shared photo on both phones).
-- Handwritten-style notes (up to 120 characters), full-screen doodles, heart reactions, anonymous/signed lock-screen toggle, and custom drag-and-drop note placement (`Top`, `Middle`, `Bottom`, or anywhere below the clock).
-- Android lock-screen rendering (`LockScreenService`) with two-layer background updates: instant data-only push wake (`note-push`) plus a 15-minute WorkManager fallback.
-- Safeguard that pauses lock-screen updates whenever no photo is picked or the system wallpaper was changed outside Wallink.
-- In-app account deletion (`You → Delete account`) and public Privacy Policy / Account Deletion web pages.
-- "New note from …" notifications when a note arrives while Wallink is closed (once per note, without the name if names are hidden).
-- "Keep notes arriving" checklist on the lock-screen page: checks notifications and battery settings and opens Autostart on Xiaomi, Oppo, Vivo and Huawei phones.
-- Notes fade in smoothly when they change on every wall preview.
+The first release of Wallink for Android (7.0 and newer).
 
-### Fixed
-- Back on Home no longer returns to the welcome / sign-in pages.
-- Messages now say "home screen" or "lock and home screens" when that's where notes go.
-- Privacy, account-deletion and invite pages on the website no longer get stuck in a redirect loop.
+### Pair with your person
+
+- Connect with a 6-character code, a QR code or an invite link. Your person accepts, and you're paired.
+- One connection at a time. If you disconnect, your notes stay as read-only history.
+
+### Leave notes on their wall
+
+- Write a short note (up to 120 characters) or draw a doodle full-screen.
+- Choose where it sits on their screen: drag it anywhere, or pick Top, Middle or Bottom.
+- Send it to their wall, or as "just a note" that only shows in the app.
+- Heart the notes you get. Choose whether your name shows under your notes.
+
+### Your lock screen, with their note on it
+
+- Their latest note appears on your real lock screen, home screen or both, over a photo you pick.
+- It updates within seconds of a new note, even when Wallink is closed, and checks again every 15 minutes in case one was missed.
+- You get a "New note from …" notification when a note arrives while Wallink is closed.
+- Wallink never replaces a wallpaper you set yourself: if you change it in your phone's settings, Wallink pauses and asks first.
+- A "Keep notes arriving" checklist helps on Xiaomi, Redmi, POCO, Oppo, Vivo and Huawei phones, which block apps that aren't allowed to start on their own.
+
+### Our wall
+
+- Set your own wallpaper and theirs, or turn on "Same wallpaper" to share one photo on both phones.
+
+### Your account
+
+- Delete your account and your data from inside the app (You → Delete account), or from [wallink.pages.dev/delete-account](https://wallink.pages.dev/delete-account).
+- Privacy policy: [wallink.pages.dev/privacy](https://wallink.pages.dev/privacy).
 
 ---
 
 ## [0.1.0-alpha] - 2026-11-13
 
 ### Added
+
 - Initial public showcase and release repository infrastructure.
 - Automated CI/CD release workflow for public APK downloads.
 - Community issue reporting and feature request templates.
