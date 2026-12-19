@@ -36,7 +36,7 @@ Write a short note, sketch a quick doodle, place it where you want below the clo
 
 ### ⚡ 2. Lock Screen Updates (Even When Closed)
 - **Android Lock Screen Composition:** Wallink renders your wall photo + your partner's latest note off-screen and updates your lock screen cleanly without ever overwriting a wallpaper you set outside the app.
-- **Instant + Reliable Fallback:** Sends a silent data-only wake push when a note arrives, backed by a 15-minute WorkManager sync when offline or throttled.
+- **Instant + Reliable Fallback:** Sends a silent data-only wake push when a note arrives, backed by an hourly WorkManager sync when offline or throttled.
 
 ### 🔐 3. Private & Built for Two
 - Pair with a 6-character code, QR code, or invite link — one active connection at a time.
